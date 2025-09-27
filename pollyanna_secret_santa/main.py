@@ -3,7 +3,6 @@ import argparse
 import json
 from pathlib import Path
 import logging
-from datetime import datetime
 
 from src.secret_santa import generate_secret_santa_results
 from src.helpers import (
@@ -23,7 +22,7 @@ logging.basicConfig(
 
 logger = logging.getLogger(__name__)
 
-PARTICIPATNS_JSON_RELATIVE_PATH = "resources/participants.json"
+PARTICIPANTS_JSON_RELATIVE_PATH = "resources/participants.json"
 CACHE_FILE_RELATIVE_PATH = "resources/prior_year_santa_results.json"
 
 
@@ -66,17 +65,17 @@ if __name__ == "__main__":
     args = parse_args()
 
     parent_path = Path(__file__).parent
-    path_to_participatns_json = Path(parent_path, PARTICIPATNS_JSON_RELATIVE_PATH)
+    path_to_participants_json = Path(parent_path, PARTICIPANTS_JSON_RELATIVE_PATH)
 
     # Load the participants for this year
     try:
-        participants = load_info_from_json(path_to_participatns_json)
+        participants = load_info_from_json(path_to_participants_json)
     except json.decoder.JSONDecodeError as json_error:
         raise NotImplementedError(
-            f"Please populate a JSON with the following key: value pairs as name: email in {path_to_participatns_json}"
+            f"Please populate a JSON with the following key: value pairs as name: email in {path_to_participants_json}"
         )
 
-    logger.info("Participatns loaded from participants.json")
+    logger.info("Participates loaded from participants.json")
 
     # Load prior year results from cache, or use a hardcoded fallback
     cache_results_path = Path(parent_path, CACHE_FILE_RELATIVE_PATH)
@@ -86,7 +85,7 @@ if __name__ == "__main__":
 
     # Generate Secret Santa results
     secret_santa_results = generate_secret_santa_results(
-        participants, prior_year_results, santas_memory
+        participants, santas_memory
     )
 
     # # Define the GIF URL and use it in an HTML <img> tag

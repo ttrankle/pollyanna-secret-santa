@@ -5,10 +5,12 @@ import copy
 
 from logging import getLogger
 
+from src.helpers import SantasMemory
+
 logger = getLogger(__name__)
 
 
-def secret_santa(participants, santas_memory, get_past_recipients: Callable[[str], set]) -> Dict:
+def secret_santa(participants, get_past_recipients: Callable[[str], set]) -> Dict:
     names_list = list(participants.keys())
     remaining = copy.copy(names_list)
     result = {}
@@ -26,13 +28,13 @@ def secret_santa(participants, santas_memory, get_past_recipients: Callable[[str
     return result
 
 def regular_secret_santa(participants, santas_memory) -> Dict:
-    return secret_santa(participants, santas_memory, santas_memory.get_past_regular_gift_recievers)
+    return secret_santa(participants, santas_memory.get_past_regular_gift_receivers)
 
 def gag_gift_secret_santa(participants, santas_memory) -> Dict:
-    return secret_santa(participants, santas_memory, santas_memory.get_past_gag_gift_recievers)
+    return secret_santa(participants, santas_memory.get_past_gag_gift_receivers)
 
 
-def generate_secret_santa_results(participants: Dict, prior_year: Dict, santas_memory):
+def generate_secret_santa_results(participants: Dict, santas_memory: SantasMemory):
     """
     Generates a Secret Santa pairing result for a group of participants while avoiding
     conflicts based on previous years' results and preventing a person from drawing themselves.
@@ -50,9 +52,6 @@ def generate_secret_santa_results(participants: Dict, prior_year: Dict, santas_m
                              the values are their email addresses.
                              Example: {'Alice': 'alice@example.com', 'Bob': 'bob@example.com'}
         
-        prior_year (dict): A dictionary where the keys are participant names and the values are lists
-                           of names that the participant had in previous years (for both the genuine and gag gifts).
-                           Example: {'Alice': ['Bob', 'Charlie'], 'Bob': ['Alice', 'David']}
 
     Returns:
         dict: A dictionary where each key is a participant's name and the value is a list with 

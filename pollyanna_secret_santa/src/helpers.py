@@ -54,10 +54,10 @@ class SantasMemory:
         self.past_regular_gift_assignments = past_regular_gift_assignments
         self.past_gag_gift_assignments = past_gag_gift_assignments
 
-    def get_past_regular_gift_recievers(self, participants_name: str) -> set:
+    def get_past_regular_gift_receivers(self, participants_name: str) -> set:
         return self.past_regular_gift_assignments.get(participants_name, set())
 
-    def get_past_gag_gift_recievers(self, participants_name: str) -> set:
+    def get_past_gag_gift_receivers(self, participants_name: str) -> set:
         return self.past_gag_gift_assignments.get(participants_name, set())
 
 
@@ -265,5 +265,3 @@ def clean_up() -> None:
         if os.path.exists(file_name):
             os.remove(file_name)
             logger.info(f"Successfully removed {file_name}")
-
-    
